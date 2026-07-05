@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 44" width="216" height="176"
+     shape-rendering="crispEdges" role="img" aria-label="도트 강아지">
+  <style>
+    /* 꼬리 흔들기: 도트 특유의 끊기는 느낌을 위해 steps() 사용 */
+    #tail {
+      transform-box: fill-box;        /* transform-origin을 꼬리 bounding box 기준으로 */
+      transform-origin: 100% 50%;     /* 몸통에 붙는 오른쪽 끝을 회전축으로 */
+      animation: tail-wag 0.5s steps(3) infinite alternate;
+    }
+    @keyframes tail-wag {
+      from { transform: rotate(-24deg); }
+      to   { transform: rotate(20deg); }
+    }
+    /* 백그라운드 탭 전력 최적화 훅: 루트/조상에 .paused 부여 시 정지 */
+    svg.paused #tail,
+    .paused #tail { animation-play-state: paused; }
+  </style>
+
+  <!-- 꼬리: 몸통보다 먼저 그려 몸통이 붙는 부분을 자연스럽게 덮도록 -->
+  <g id="tail">
+    <path fill="#d9a066" d="M6,14 h10 v6 h-10 z" />
+  </g>
+
+  <!-- 몸통 + 얼굴 -->
+  <g id="body">
+    <!-- 밝은 갈색: 몸통 / 머리 / 다리 (같은 색 픽셀을 하나의 path로 묶음) -->
+    <path fill="#d9a066"
+          d="M14,16 h24 v14 h-24 z
+             M36,8 h16 v18 h-16 z
+             M18,30 h6 v9 h-6 z
+             M32,30 h6 v9 h-6 z" />
+    <!-- 크림색 배 -->
+    <path fill="#eec39a" d="M16,24 h20 v6 h-20 z" />
+    <!-- 진한 갈색: 귀 / 앞발 / 뒷발 -->
+    <path fill="#8f563b"
+          d="M38,2 h6 v8 h-6 z
+             M18,37 h6 v2 h-6 z
+             M32,37 h6 v2 h-6 z" />
+    <!-- 어두운색: 눈 / 코 -->
+    <path fill="#45283c"
+          d="M46,13 h3 v3 h-3 z
+             M49,18 h3 v3 h-3 z" />
+  </g>
+</svg>
